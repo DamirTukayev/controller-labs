@@ -18,6 +18,10 @@ h1, h2, p, figure { margin: 0; }
 a { color: inherit; }
 .masthead { padding: 16px 0 12px; border-bottom: 3px double var(--ink); display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
 .brand { font: bold italic 40px/.95 var(--serif); letter-spacing: -.065em; text-decoration: none; }
+/* Pages cached before the journal redesign still contain an image in the masthead. */
+.header-inner { width: min(1180px, 92%); margin: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--ink); }
+.header-inner .brand { display: inline-flex; align-items: center; gap: 8px; }
+.brand img { width: 34px; height: 34px; flex: none; }
 .brand span, .rubric, .folio, .open { color: var(--orange); }
 nav { display: flex; flex-wrap: wrap; gap: 10px 24px; }
 nav a { font-size: 14px; text-decoration: none; }
