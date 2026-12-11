@@ -1,4 +1,48 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#142e2d"><link rel="icon" href="assets/mark.svg"><title>Виртуальные практикумы · Контур</title><link rel="stylesheet" href="assets/style.css"></head><body><header><div class="header-inner"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="">Контур</a><span class="header-meta">Лаборатория автоматики</span></div></header><main class="catalog"><div class="headline"><div class="kicker">Контроллеры и имитаторы</div><h1>Виртуальные практикумы</h1><p>Выберите объект, задайте условия и проверьте работу контроллера за модельные сутки.</p></div><div class="project-grid"><a class="project" href="greenhouse/index.html"><div class="stage"><canvas data-kind="greenhouse" aria-hidden="true"></canvas></div><div class="project-body"><div class="kicker">Проект № 02</div><h2>Теплица</h2><p>Исследуйте, как обогрев и полив поддерживают микроклимат в течение суток.</p><strong>Открыть симулятор</strong></div></a><a class="project" href="parking/index.html"><div class="stage"><canvas data-kind="parking" aria-hidden="true"></canvas></div><div class="project-body"><div class="kicker">Проект № 03</div><h2>Умная парковка</h2><p>Управляйте въездом и проследите, как шлагбаум реагирует на очередь и занятые места.</p><strong>Открыть симулятор</strong></div></a><a class="project" href="lighting/index.html"><div class="stage"><canvas data-kind="lighting" aria-hidden="true"></canvas></div><div class="project-body"><div class="kicker">Проект № 07</div><h2>Освещение университета</h2><p>Проверьте, как присутствие людей и дневной свет меняют мощность ламп в аудитории.</p><strong>Открыть симулятор</strong></div></a></div></main><script src="assets/scenes.js"></script><script>
-const previewState={slots:[0,0,25,0,40,0,15,0,0,35,0,50],power:65,people:20,daylight:150};
-for(const c of document.querySelectorAll('canvas'))new ResizeObserver(()=>drawScene(c,c.dataset.kind,previewState)).observe(c);
-</script></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f2e8">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/style.css">
+  <title>Лабораторный журнал · Контур</title>
+</head>
+<body>
+<header class="masthead">
+  <a class="brand" href="index.html" aria-label="Контур — все практикумы">Контур<span>.</span></a>
+  <nav aria-label="Практикумы">
+      <a href="greenhouse/index.html">Теплица</a>
+      <a href="parking/index.html">Умная парковка</a>
+      <a href="lighting/index.html">Освещение университета</a>
+  </nav>
+</header>
+<main class="catalog">
+  <div class="lead"><div><div class="rubric">Контроллеры и имитаторы</div><h1>Лабораторный журнал</h1></div><p>Три практикума по автоматике. Выберите объект, задайте условия и проследите за работой контроллера.</p></div>
+  <div class="contents">
+    <a class="project" href="greenhouse/index.html">
+      <span class="folio">№ 02</span>
+      <div class="project-text"><h2>Теплица</h2><p>Как обогрев и полив поддерживают температуру воздуха и влажность почвы в течение суток.</p><span class="open">Открыть опыт</span></div>
+      <div class="stage"><canvas data-kind="greenhouse" aria-hidden="true"></canvas></div>
+    </a>
+    <a class="project" href="parking/index.html">
+      <span class="folio">№ 03</span>
+      <div class="project-text"><h2>Умная парковка</h2><p>Как шлагбаум распределяет поток машин, когда свободных мест становится меньше.</p><span class="open">Открыть опыт</span></div>
+      <div class="stage"><canvas data-kind="parking" aria-hidden="true"></canvas></div>
+    </a>
+    <a class="project" href="lighting/index.html">
+      <span class="folio">№ 07</span>
+      <div class="project-text"><h2>Освещение университета</h2><p>Как дневной свет и расписание занятий влияют на освещение аудитории и расход энергии.</p><span class="open">Открыть опыт</span></div>
+      <div class="stage"><canvas data-kind="lighting" aria-hidden="true"></canvas></div>
+    </a>
+  </div>
+</main>
+<script src="assets/scenes.js"></script>
+<script>
+  const preview = {slots:[0,0,25,0,40,0,15,0,0,35,0,50],power:65,people:20,daylight:150};
+  for (const canvas of document.querySelectorAll('canvas')) {
+    new ResizeObserver(() => drawScene(canvas, canvas.dataset.kind, preview)).observe(canvas);
+  }
+</script>
+</body>
+</html>

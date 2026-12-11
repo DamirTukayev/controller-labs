@@ -1,11 +1,53 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#142e2d"><link rel="icon" href="../assets/mark.svg"><title>Освещение университета · Контур</title><link rel="stylesheet" href="../assets/style.css"></head><body><header><div class="header-inner"><a class="brand" href="../index.html"><img src="../assets/mark.svg" alt="">Контур</a><span class="header-meta">Лаборатория автоматики</span></div></header><main><nav aria-label="Симуляторы"><a href="../greenhouse/index.html" >Теплица</a><a href="../parking/index.html" >Умная парковка</a><a href="../lighting/index.html" aria-current="page">Освещение университета</a></nav>
- <div class="headline"><div class="kicker">Практический проект № 07</div><h1>Освещение университета</h1><p>Проверьте, как присутствие людей и дневной свет меняют мощность ламп в аудитории.</p></div>
- <div class="dashboard"><section class="panel model-panel"><div class="section-title"><h2>Модель объекта</h2><span class="status" id="status" role="status">Готова к запуску</span></div>
- <div class="stage"><span class="stage-tag">Состояние объекта</span><strong class="clock" id="clock">00:00</strong><canvas id="scene" role="img" aria-label="Модель объекта — Освещение университета"></canvas></div>
- <div id="states" class="states"></div></section>
- <section class="panel settings"><h2>Параметры опыта</h2><label for="scenario">Сценарий</label><select id="scenario"></select><label for="mode">Алгоритм контроллера</label><select id="mode"></select><p class="hint">Смена параметров начинает новые сутки.</p><div class="controls"><button class="primary" id="play">Запустить</button><button id="step">+5 мин</button><button id="finish">До конца суток</button><button id="reset">Сбросить</button></div></section></div>
- <section class="telemetry"><h2>Показатели модели</h2><div id="metrics" class="metric-grid"></div></section>
- <section class="panel trend"><div class="section-title"><h2 id="chart-title">График</h2><span class="hint">Шаг 5 мин</span></div><canvas id="chart" role="img"></canvas></section>
- <div class="bottom"><section class="panel notes"><h2>Результаты опыта</h2><div id="summary"></div></section>
- <section class="panel notes"><h2>Как устроен контроллер</h2><p id="description"></p></section></div></main>
- <script src="model.js"></script><script src="../assets/scenes.js"></script><script src="../assets/lab.js"></script></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f2e8">
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../assets/style.css">
+  <title>Освещение университета · Контур</title>
+</head>
+<body>
+<header class="masthead">
+  <a class="brand" href="../index.html" aria-label="Контур — все практикумы">Контур<span>.</span></a>
+  <nav aria-label="Практикумы">
+      <a href="../greenhouse/index.html">Теплица</a>
+      <a href="../parking/index.html">Умная парковка</a>
+      <a href="../lighting/index.html" aria-current="page">Освещение университета</a>
+  </nav>
+</header>
+<main>
+  <div class="lead">
+    <div><div class="rubric">Практическая работа № 07</div><h1>Освещение университета</h1></div>
+    <p>Как дневной свет и расписание занятий влияют на освещение аудитории и расход энергии.</p>
+  </div>
+  <div class="spread">
+    <figure class="drawing">
+      <div class="figure-heading"><h2>План аудитории</h2><span class="status" id="status" role="status">Готова к запуску</span></div>
+      <div class="stage"><canvas id="scene" role="img" aria-label="План аудитории"></canvas></div>
+      <figcaption><div class="time"><span>Время модели</span><strong id="clock">00:00</strong></div><div id="states" class="states"></div></figcaption>
+    </figure>
+    <section class="settings">
+      <h2>Ход опыта</h2>
+      <label for="scenario">Сценарий</label>
+      <select id="scenario"></select>
+      <label for="mode">Алгоритм контроллера</label>
+      <select id="mode"></select>
+      <p class="hint">При смене параметров отсчёт начнётся заново.</p>
+      <div class="controls">
+        <button id="play">Запустить</button><button id="step">+5 мин</button>
+        <button id="finish">До конца суток</button><button id="reset">Сбросить</button>
+      </div>
+    </section>
+  </div>
+  <section class="log"><h2>Показания</h2><div id="metrics" class="readings"></div></section>
+  <section class="trend"><div class="section-title"><h2 id="chart-title">График</h2><span class="hint">Шаг 5 мин</span></div><canvas id="chart" role="img"></canvas></section>
+  <div class="bottom"><section><h2>Результаты опыта</h2><div id="summary"></div></section>
+    <section><h2>Принцип работы</h2><p id="description"></p></section></div>
+</main>
+<script src="model.js"></script>
+<script src="../assets/scenes.js"></script>
+<script src="../assets/lab.js"></script>
+</body>
+</html>

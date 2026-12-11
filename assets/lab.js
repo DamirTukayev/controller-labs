@@ -29,7 +29,7 @@ function graph(){
   const [lo,hi]=model.range;
   const x=t=>left+(right-left)*t/1440, y=v=>bottom-(bottom-top)*(v-lo)/(hi-lo);
   c.font='12px ui-monospace, monospace';
-  c.fillStyle='#53645d';c.strokeStyle='#dce5dd';c.textAlign='right';
+  c.fillStyle='#58594e';c.strokeStyle='#ccc7b6';c.textAlign='right';
   for(let i=0;i<=3;i++){
     const v=Math.round(lo+(hi-lo)*i/3);
     c.fillText(String(v),left-7,y(v)+4);
@@ -37,9 +37,9 @@ function graph(){
   }
   c.textAlign='center';
   for(const hour of [0,6,12,18,24])c.fillText(timeLabel(hour*60),x(hour*60),height-10);
-  c.lineWidth=2.25;c.strokeStyle='#377e66';c.beginPath();
+  c.lineWidth=2.25;c.strokeStyle='#ad431f';c.beginPath();
   history.forEach((sample,i)=>i?c.lineTo(x(i*5),y(model.signal(sample))):c.moveTo(x(0),y(model.signal(sample))));
-  c.stroke();c.fillStyle='#376a55';c.beginPath();c.arc(x(min),y(model.signal(state)),3.5,0,Math.PI*2);c.fill();
+  c.stroke();c.fillStyle='#ad431f';c.beginPath();c.arc(x(min),y(model.signal(state)),3.5,0,Math.PI*2);c.fill();
   canvas.setAttribute('aria-label',model.chart+'. В '+timeLabel(min)+' значение '+format(model.signal(state)));
 }
 function rows(id,items,compact=false){
